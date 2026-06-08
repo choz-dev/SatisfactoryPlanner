@@ -1,0 +1,157 @@
+{
+  "version": 2,
+  "activeFloor": 1,
+  "recipeDataSource": {
+    "fileName": "Recipes.json",
+    "note": "Recipe data is loaded separately. This file contains only IDs."
+  },
+  "zones": [
+    {
+      "id": "z1",
+      "name": "Iron Test",
+      "color": "#b45309",
+      "x": 0,
+      "y": 0,
+      "w": 20,
+      "h": 20
+    }
+  ],
+  "buildings": [
+    {
+      "id": "b1",
+      "defId": "Smelter",
+      "x": 2,
+      "y": 2,
+      "floor": 1,
+      "rotation": 0,
+      "recipeId": "Recipe_IngotIron_C",
+      "clockSpeed": 100,
+      "enabled": true,
+      "label": "Iron Smelter",
+      "zoneId": "z1",
+      "moduleId": "iron-test",
+      "role": "production",
+      "itemId": null,
+      "powerShards": 0,
+      "config": null
+    },
+    {
+      "id": "b2",
+      "defId": "Constructor",
+      "x": 2,
+      "y": 2,
+      "floor": 2,
+      "rotation": 0,
+      "recipeId": "Recipe_IronPlate_C",
+      "clockSpeed": 100,
+      "enabled": true,
+      "label": "Iron Plates",
+      "zoneId": "z1",
+      "moduleId": "iron-test",
+      "role": "production",
+      "itemId": null,
+      "powerShards": 0,
+      "config": null
+    },
+    {
+      "id": "b3",
+      "defId": "ConveyorLift",
+      "x": 4,
+      "y": 2,
+      "floor": 1,
+      "rotation": 0,
+      "recipeId": null,
+      "clockSpeed": 100,
+      "enabled": true,
+      "label": "Ingot Lift ↑F2",
+      "zoneId": "z1",
+      "moduleId": "iron-test",
+      "role": "logistics",
+      "itemId": "Desc_IronIngot_C",
+      "powerShards": 0,
+      "config": null
+    },
+    {
+      "id": "b4",
+      "defId": "StorageMk2",
+      "x": 6,
+      "y": 2,
+      "floor": 2,
+      "rotation": 0,
+      "recipeId": null,
+      "clockSpeed": 100,
+      "enabled": true,
+      "label": "Iron Plate Buffer",
+      "zoneId": "z1",
+      "moduleId": "iron-test",
+      "role": "output-buffer",
+      "itemId": "Desc_IronPlate_C",
+      "powerShards": 0,
+      "config": null
+    },
+    {
+      "id": "b5",
+      "defId": "Constructor",
+      "x": 4,
+      "y": 2,
+      "floor": 2,
+      "rotation": 90,
+      "recipeId": "Recipe_IronRod_C",
+      "clockSpeed": 150,
+      "enabled": true,
+      "label": "Iron Rods OC",
+      "zoneId": "z1",
+      "moduleId": "iron-test",
+      "role": "production",
+      "itemId": null,
+      "powerShards": 0,
+      "config": null
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "b1",
+      "to": "b3",
+      "fromPort": "output",
+      "toPort": "input",
+      "transportType": "belt",
+      "beltId": "mk1",
+      "itemId": "Desc_IronIngot_C",
+      "rate": 30
+    },
+    {
+      "id": "c2",
+      "from": "b3",
+      "to": "b2",
+      "fromPort": "output",
+      "toPort": "input",
+      "transportType": "lift",
+      "beltId": "mk1",
+      "itemId": "Desc_IronIngot_C",
+      "rate": 30
+    },
+    {
+      "id": "c3",
+      "from": "b2",
+      "to": "b4",
+      "fromPort": "output",
+      "toPort": "input",
+      "transportType": "belt",
+      "beltId": "mk1",
+      "itemId": "Desc_IronPlate_C",
+      "rate": 20
+    },
+    {
+      "id": "c4",
+      "from": "b2",
+      "to": "b5",
+      "fromPort": "output",
+      "toPort": "input",
+      "transportType": "belt",
+      "beltId": "mk2",
+      "itemId": "Desc_IronIngot_C",
+      "rate": 30
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect, useLayoutEffect, useMemo } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import {
   GRID, CELL, TOPBAR, BUILDINGS, BUILDING_MAP, CATS, CAT_ICON,
   BELT_TIERS, ZONE_PRESETS, FLOOR_OPTIONS, TRANSPORT_TYPES, BUILDING_ROLES,
@@ -116,7 +117,7 @@ function BuildingRect({placed,def,selected,connectingFrom,tool,onMouseDown,onCon
   );
 }
 
-// ─── BELT LINE ────────────────────────────────────────────────────────────────
+// ─── BELT LINE ───────────────────────────────────────────────────────────��────
 function BeltLine({conn,fromB,toB,selected,beltDef,onClick,itemMap}){
   const fromSz=getRotatedSize(fromB), toSz=getRotatedSize(toB);
   const x1=(fromB.x+fromSz.w/2)*CELL, y1=(fromB.y+fromSz.h/2)*CELL;
@@ -1447,6 +1448,7 @@ export default function App(){
       {/* ═══ MODALS ═══ */}
       {zoneDraft&&<ZoneModal draft={zoneDraft} onConfirm={confirmZone} onCancel={()=>setZoneDraft(null)}/>}
       {pendingConn&&<ConnectionPicker onPick={pickConn} onCancel={()=>setPendingConn(null)}/>}
+      <Analytics />
     </div>
   );
 }
